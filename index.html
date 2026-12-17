@@ -1,0 +1,84 @@
+﻿<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FORMA — Oblečení, boty a doplňky</title>
+  <meta name="description" content="Objevte novou kolekci FORMA. Dámská i pánská móda, tenisky a doplňky na každý den.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6'/%3E%3Cpath fill='white' d='M9 6h16v5H15v4h8v4h-8v8H9z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="obchod.js" defer></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="truck" viewBox="0 0 24 24"><path d="M5 18H2V5h13v13H9m6-10h4l3 5v5h-2m-5 0h1m0-5h6"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.6"/><path d="m16.2 16.2 5 5"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20.7C10 19 2 13.6 2 8.3 2 3 8.4 1 12 6c3.6-5 10-3 10 2.3 0 5.3-8 10.7-10 12.4Z"/></symbol>
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M4.3 7.5h15.4L21 21H3L4.3 7.5Z"/><path d="M8.2 9V6a3.8 3.8 0 0 1 7.6 0v3"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+  </svg>
+  <div class="notice"><svg><use href="#truck"/></svg>Doprava zdarma při nákupu od 1 500 Kč</div>
+  <header>
+    <button class="mobile icon" data-action="menu" aria-label="Otevřít menu"><svg><use href="#menu"/></svg></button>
+    <a class="brand" href="#" aria-label="Forma – domů">FORMA<sup>®</sup></a>
+    <nav aria-label="Hlavní nabídka">
+      <button data-group="Novinky">Novinky</button>
+      <button data-group="Ženy">Ženy</button>
+      <button data-group="Muži">Muži</button>
+      <button data-category="Boty">Boty</button>
+      <button data-category="Doplňky">Doplňky</button>
+      <button data-group="Výprodej" class="red">Výprodej</button>
+    </nav>
+    <div class="tools">
+      <button class="icon" data-action="search" aria-label="Hledat"><svg><use href="#search"/></svg></button>
+      <button class="icon" data-action="favorites" aria-label="Oblíbené"><svg><use href="#heart"/></svg><i hidden></i></button>
+      <button class="icon" data-action="cart" aria-label="Košík"><svg><use href="#bag"/></svg><span id="counter">0</span></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-label="Nová kolekce">
+      <div class="campaign">
+        <img src="assets/kolekce.webp" alt="Modelka v hnědém bomberu a model v béžové bundě přes světlou mikinu" fetchpriority="high">
+        <button class="spot leather" data-product="bomber" aria-label="Prohlédnout hnědý bomber"><svg><use href="#plus"/></svg></button>
+        <button class="spot canvas" data-product="bunda" aria-label="Prohlédnout béžovou bundu"><svg><use href="#plus"/></svg></button>
+      </div>
+      <div class="copy">
+        <span class="eyebrow">Podzim / Zima 2026</span>
+        <h1>Nová sezóna.<br>Nový styl.</h1>
+        <button class="primary" data-group="Nová kolekce">Prozkoumat kolekci <svg><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+    <section id="katalog" aria-labelledby="heading">
+      <div class="filters">
+        <h2 id="heading">Právě letí</h2>
+        <div id="categories" role="group" aria-label="Kategorie"></div>
+        <button class="more" data-group="Všechny produkty">Zobrazit vše <svg><use href="#arrow"/></svg></button>
+        <select id="sort" aria-label="Seřadit produkty" hidden>
+          <option value="popular">Doporučené</option>
+          <option value="asc">Od nejlevnějších</option>
+          <option value="desc">Od nejdražších</option>
+        </select>
+      </div>
+      <div id="grid" aria-live="polite"></div>
+      <noscript>Pro zobrazení nabídky povolte v prohlížeči JavaScript.</noscript>
+      <button id="all" class="outline" data-group="Všechny produkty">Zobrazit vše <svg><use href="#arrow"/></svg></button>
+    </section>
+  </main>
+  <footer>
+    <a class="brand" href="#" aria-label="Forma – domů">FORMA<sup>®</sup></a>
+    <button data-action="delivery">Doprava a vrácení</button>
+    <button data-action="favorites">Oblíbené</button>
+    <button data-action="cart">Košík</button>
+    <small>© 2026 FORMA</small>
+  </footer>
+  <dialog aria-labelledby="title"></dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
+
+
